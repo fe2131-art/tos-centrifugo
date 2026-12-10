@@ -1,0 +1,138 @@
+# ============================================================
+# Multilingual file for the Centrifugo TOS 7 Docker application.
+# File name MUST be: centrifugo.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+
+[zh-cn]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo 是在您的 TerraMaster NAS 单个容器中运行的实时消息服务器，提供 WebSocket/SSE 客户端连接、HTTP 发布 API 和管理 Web 界面，基于官方 centrifugo/centrifugo Docker Hub 镜像打包（Apache-2.0）。无需外部数据库；频道历史和在线状态仅保存在内存中，重启后会丢失。首次启动时随机生成管理密码、API 密钥和客户端 JWT 密钥并保存在应用数据文件夹中，请读取这些文件登录并配置您的后端，后端负责签发 JWT 并发布消息。连接使用未加密的 HTTP/ws，因此仅在可信局域网中使用，切勿暴露到互联网；HTTPS 网站需要 wss，无法直接连接。首次下载约 31 MB。 任何 Web 来源只要持有有效 JWT 均可连接。"
+
+[zh-hk]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo 是在您的 TerraMaster NAS 單個容器中運行的即時訊息伺服器，提供 WebSocket/SSE 用戶端連線、HTTP 發布 API 和管理 Web 介面，基於官方 centrifugo/centrifugo Docker Hub 映像打包（Apache-2.0）。無需外部資料庫；頻道歷史和線上狀態僅保存在記憶體中，重新啟動後會遺失。首次啟動時隨機產生管理密碼、API 金鑰和用戶端 JWT 金鑰並保存在應用程式資料夾中，請讀取這些檔案登入並設定您的後端，後端負責簽發 JWT 並發布訊息。連線使用未加密的 HTTP/ws，因此僅在可信區域網路中使用，切勿暴露到網際網路；HTTPS 網站需要 wss，無法直接連線。首次下載約 31 MB。 任何 Web 來源只要持有有效 JWT 均可連線。"
+
+[en-us]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo is a real-time messaging server with WebSocket/SSE client connections, an HTTP publish API and an admin web UI in a single container on your TerraMaster NAS, packaged from the official centrifugo/centrifugo Docker Hub image (Apache-2.0). No external database is needed; channel history and presence are kept in memory only and are lost on restart. On first start a random admin password, API key and client JWT key are generated and saved in the app data folder: read those files to sign in and configure your backend, which issues JWTs and publishes messages. Connections use unencrypted HTTP/ws, so use it only on a trusted LAN and never expose it to the internet; HTTPS sites need wss and cannot connect directly. First download about 31 MB. Any web origin may connect with a valid JWT."
+
+[ko-kr]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo는 TerraMaster NAS의 단일 컨테이너에서 실행되는 실시간 메시징 서버로 WebSocket/SSE 클라이언트 연결, HTTP 게시 API, 관리 웹 UI를 제공하며 공식 centrifugo/centrifugo Docker Hub 이미지(Apache-2.0)로 패키징되었습니다. 외부 데이터베이스가 필요 없으며 채널 히스토리와 프레즌스는 메모리에만 보관되어 재시작 시 사라집니다. 첫 시작 시 관리자 비밀번호, API 키, 클라이언트 JWT 키가 무작위로 생성되어 앱 데이터 폴더에 저장됩니다. 이 파일들을 읽어 로그인하고, JWT 발급과 메시지 게시를 담당하는 백엔드를 설정하세요. 연결은 암호화되지 않은 HTTP/ws를 사용하므로 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마세요. HTTPS 사이트는 wss가 필요해 직접 연결할 수 없습니다. 첫 다운로드 약 31 MB. 유효한 JWT가 있으면 어떤 웹 오리진에서도 연결할 수 있습니다."
+
+[ja-jp]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo は TerraMaster NAS の単一コンテナで動作するリアルタイムメッセージングサーバで、WebSocket/SSE クライアント接続・HTTP 配信 API・管理 Web UI を備え、公式 centrifugo/centrifugo Docker Hub イメージ（Apache-2.0）からパッケージングされています。外部データベースは不要で、チャネル履歴とプレゼンスはメモリ保持のみのため再起動で消えます。初回起動時に管理パスワード・API キー・クライアント JWT キーをランダム生成してアプリデータフォルダに保存します。そのファイルを読んでサインインし、JWT 発行とメッセージ配信を行う自分のバックエンドを設定してください。接続は暗号化なしの HTTP/ws のため、信頼できる LAN のみで使い、インターネットに公開しないでください。HTTPS サイトからは wss が必要で直接接続できません。初回ダウンロード約 31 MB。 有効な JWT があればどの Web オリジンからも接続できます。"
+
+[de-de]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo ist ein Echtzeit-Messaging-Server mit WebSocket/SSE-Clientverbindungen, HTTP-Publish-API und Admin-Weboberfläche in einem einzigen Container auf Ihrem TerraMaster NAS, gepackt aus dem offiziellen centrifugo/centrifugo Docker Hub Image (Apache-2.0). Keine externe Datenbank nötig; Kanalverlauf und Präsenz werden nur im Speicher gehalten und gehen beim Neustart verloren. Beim ersten Start werden ein zufälliges Admin-Passwort, ein API-Schlüssel und ein Client-JWT-Schlüssel erzeugt und im App-Datenordner gespeichert: Lesen Sie diese Dateien, um sich anzumelden und Ihr Backend zu konfigurieren, das JWTs ausstellt und Nachrichten veröffentlicht. Verbindungen nutzen unverschlüsseltes HTTP/ws, nutzen Sie es daher nur im vertrauenswürdigen LAN und stellen Sie es niemals ins Internet; HTTPS-Sites brauchen wss und können sich nicht direkt verbinden. Erster Download ca. 31 MB. Jede Web-Origin kann sich mit einem gültigen JWT verbinden."
+
+[fr-fr]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo est un serveur de messagerie en temps réel avec connexions clientes WebSocket/SSE, API HTTP de publication et interface web d'administration dans un seul conteneur sur votre NAS TerraMaster, emballé depuis l'image officielle centrifugo/centrifugo de Docker Hub (Apache-2.0). Aucune base de données externe n'est nécessaire ; l'historique des canaux et la présence sont conservés uniquement en mémoire et perdus au redémarrage. Au premier démarrage, un mot de passe admin, une clé API et une clé JWT cliente aléatoires sont générés et enregistrés dans le dossier de données de l'application : lisez ces fichiers pour vous connecter et configurer votre backend, qui émet les JWT et publie les messages. Les connexions utilisent HTTP/ws non chiffré, utilisez-la donc uniquement sur un LAN de confiance et ne l'exposez jamais à internet ; les sites HTTPS ont besoin de wss et ne peuvent pas se connecter directement. Premier téléchargement environ 31 Mo. Toute origine web peut se connecter avec un JWT valide."
+
+[it-it]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo è un server di messaggistica in tempo reale con connessioni client WebSocket/SSE, API HTTP di pubblicazione e interfaccia web di amministrazione in un singolo container sul tuo NAS TerraMaster, pacchettizzato dall'immagine ufficiale centrifugo/centrifugo di Docker Hub (Apache-2.0). Nessun database esterno è necessario; cronologia dei canali e presenza sono conservate solo in memoria e si perdono al riavvio. Al primo avvio vengono generati una password admin, una chiave API e una chiave JWT client casuali e salvati nella cartella dati dell'app: leggi quei file per accedere e configurare il tuo backend, che emette i JWT e pubblica i messaggi. Le connessioni usano HTTP/ws non cifrato, quindi usala solo su una LAN fidata e non esporla mai a internet; i siti HTTPS richiedono wss e non possono connettersi direttamente. Primo download circa 31 MB. Qualsiasi origine web può connettersi con un JWT valido."
+
+[es-es]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo es un servidor de mensajería en tiempo real con conexiones de cliente WebSocket/SSE, API HTTP de publicación e interfaz web de administración en un solo contenedor en tu NAS TerraMaster, empaquetado desde la imagen oficial centrifugo/centrifugo de Docker Hub (Apache-2.0). No se necesita base de datos externa; el historial de canales y la presencia se guardan solo en memoria y se pierden al reiniciar. En el primer arranque se generan una contraseña de administrador, una clave API y una clave JWT de cliente aleatorias y se guardan en la carpeta de datos de la app: lee esos archivos para iniciar sesión y configurar tu backend, que emite los JWT y publica los mensajes. Las conexiones usan HTTP/ws sin cifrar, así que úsala solo en una LAN de confianza y nunca la expongas a internet; los sitios HTTPS necesitan wss y no pueden conectarse directamente. Primera descarga unos 31 MB. Cualquier origen web puede conectarse con un JWT válido."
+
+[hu-hu]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "A Centrifugo valós idejű üzenetküldő szerver WebSocket/SSE klienskapcsolatokkal, HTTP közzétételi API-val és admin webes felülettel, egyetlen konténerben a TerraMaster NAS-on, a hivatalos centrifugo/centrifugo Docker Hub képből csomagolva (Apache-2.0). Nincs szükség külső adatbázisra; a csatornaelőzmények és a jelenlét csak a memóriában tárolódnak, és újraindításkor elvesznek. Az első indításkor véletlen admin jelszó, API-kulcs és kliens JWT-kulcs generálódik, és az alkalmazás adatkönyvtárába mentődik: olvassa el ezeket a fájlokat a bejelentkezéshez és a backend beállításához, amely a JWT-ket kiadja és az üzeneteket közzéteszi. A kapcsolatok titkosítatlan HTTP/ws-t használnak, ezért csak megbízható LAN-on használja, és soha ne tegye ki az internetre; a HTTPS-oldalaknak wss kell, közvetlenül nem tudnak csatlakozni. Első letöltés kb. 31 MB. Érvényes JWT-vel bármely webes origin csatlakozhat."
+
+[pl-pl]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo to serwer wiadomości w czasie rzeczywistym z połączeniami klientów WebSocket/SSE, HTTP API publikacji i webowym interfejsem administracyjnym w jednym kontenerze na Twoim NAS-ie TerraMaster, spakowany z oficjalnego obrazu centrifugo/centrifugo z Docker Hub (Apache-2.0). Zewnętrzna baza danych nie jest potrzebna; historia kanałów i obecność są przechowywane tylko w pamięci i znikają po restarcie. Przy pierwszym uruchomieniu generowane są losowe hasło administratora, klucz API i klucz JWT klienta oraz zapisywane w folderze danych aplikacji: odczytaj te pliki, aby się zalogować i skonfigurować backend, który wystawia JWT i publikuje wiadomości. Połączenia używają niezaszyfrowanego HTTP/ws, więc używaj jej tylko w zaufanej sieci LAN i nigdy nie wystawiaj do internetu; strony HTTPS potrzebują wss i nie mogą łączyć się bezpośrednio. Pierwsze pobranie ok. 31 MB. Każdy origin webowy może połączyć się z ważnym JWT."
+
+[tr-tr]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo, TerraMaster NAS'ınızda tek bir kapsayıcıda WebSocket/SSE istemci bağlantıları, HTTP yayın API'si ve yönetim web arayüzü sunan gerçek zamanlı mesajlaşma sunucusudur; resmi centrifugo/centrifugo Docker Hub görüntüsünden paketlenmiştir (Apache-2.0). Harici veritabanı gerekmez; kanal geçmişi ve varlık yalnızca bellekte tutulur ve yeniden başlatmada kaybolur. İlk başlatmada rastgele bir yönetici parolası, API anahtarı ve istemci JWT anahtarı oluşturulup uygulama veri klasörüne kaydedilir: oturum açmak ve JWT veren, mesaj yayınlayan arka ucunuzu yapılandırmak için bu dosyaları okuyun. Bağlantılar şifresiz HTTP/ws kullanır, bu yüzden yalnızca güvenilir LAN'da kullanın ve asla internete açmayın; HTTPS siteleri wss gerektirir ve doğrudan bağlanamaz. İlk indirme yaklaşık 31 MB. Geçerli bir JWT ile her web kaynağı bağlanabilir."
+
+[ru-ru]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo — сервер обмена сообщениями в реальном времени с клиентскими подключениями WebSocket/SSE, HTTP API публикации и веб-интерфейсом администратора в одном контейнере на вашем NAS TerraMaster, упакованный из официального образа centrifugo/centrifugo с Docker Hub (Apache-2.0). Внешняя база данных не нужна; история каналов и присутствие хранятся только в памяти и теряются при перезапуске. При первом запуске случайные пароль администратора, ключ API и клиентский ключ JWT генерируются и сохраняются в папке данных приложения: прочитайте эти файлы, чтобы войти и настроить ваш бэкенд, который выдаёт JWT и публикует сообщения. Подключения используют нешифрованный HTTP/ws, поэтому используйте только в доверенной локальной сети и никогда не выставляйте в интернет; сайтам HTTPS нужен wss, напрямую они подключиться не могут. Первая загрузка около 31 МБ. Любой веб-источник может подключиться с действительным JWT."
+
+[pt-pt]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "O Centrifugo é um servidor de mensagens em tempo real com ligações de cliente WebSocket/SSE, API HTTP de publicação e interface web de administração num único contentor no seu NAS TerraMaster, empacotado a partir da imagem oficial centrifugo/centrifugo do Docker Hub (Apache-2.0). Não é necessária base de dados externa; o histórico de canais e a presença são mantidos apenas em memória e perdem-se ao reiniciar. No primeiro arranque são gerados uma palavra-passe de administrador, uma chave API e uma chave JWT de cliente aleatórias e guardados na pasta de dados da aplicação: leia esses ficheiros para iniciar sessão e configurar o seu backend, que emite JWT e publica mensagens. As ligações usam HTTP/ws não cifrado, por isso use-a apenas numa LAN de confiança e nunca a exponha à internet; os sites HTTPS precisam de wss e não se podem ligar diretamente. Primeira transferência cerca de 31 MB. Qualquer origem web pode ligar-se com um JWT válido."
+
+[cs-cz]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo je server pro zasílání zpráv v reálném čase s klientskými připojeními WebSocket/SSE, HTTP API pro publikování a webovým administračním rozhraním v jediném kontejneru na vašem NAS TerraMaster, zabalený z oficiálního obrazu centrifugo/centrifugo z Docker Hub (Apache-2.0). Externí databáze není potřeba; historie kanálů a přítomnost se uchovávají pouze v paměti a při restartu se ztrácejí. Při prvním spuštění se vygenerují náhodné heslo administrátora, klíč API a klientský klíč JWT a uloží se do datové složky aplikace: přečtěte si tyto soubory pro přihlášení a nastavení vašeho backendu, který vydává JWT a publikuje zprávy. Připojení používají nešifrované HTTP/ws, proto jej používejte pouze v důvěryhodné síti LAN a nikdy jej nevystavujte internetu; weby HTTPS potřebují wss a nemohou se připojit přímo. První stažení asi 31 MB. Libovolný webový origin se může připojit s platným JWT."
+
+[da-dk]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo er en realtidsbeskedserver med WebSocket/SSE-klientforbindelser, HTTP-publicerings-API og admin-webgrænseflade i én container på din TerraMaster NAS, pakket fra det officielle centrifugo/centrifugo Docker Hub-image (Apache-2.0). Ingen ekstern database er nødvendig; kanalhistorik og tilstedeværelse gemmes kun i hukommelsen og går tabt ved genstart. Ved første start genereres en tilfældig adminadgangskode, API-nøgle og klient-JWT-nøgle og gemmes i appens datamappe: læs disse filer for at logge ind og konfigurere din backend, som udsteder JWT'er og publicerer beskeder. Forbindelser bruger ukrypteret HTTP/ws, så brug den kun på et betroet LAN og eksponer den aldrig for internettet; HTTPS-websteder kræver wss og kan ikke forbinde direkte. Første download ca. 31 MB. Enhver weborigin kan forbinde med en gyldig JWT."
+
+[nl-nl]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo is een realtime berichten-server met WebSocket/SSE-clientverbindingen, een HTTP-publicatie-API en een admin-webinterface in één container op je TerraMaster NAS, verpakt vanuit de officiële centrifugo/centrifugo Docker Hub-image (Apache-2.0). Er is geen externe database nodig; kanaalgeschiedenis en aanwezigheid worden alleen in het geheugen bewaard en gaan verloren bij herstart. Bij de eerste start worden een willekeurig adminwachtwoord, API-sleutel en client-JWT-sleutel gegenereerd en opgeslagen in de datamap van de app: lees die bestanden om in te loggen en je backend te configureren, die JWT's uitgeeft en berichten publiceert. Verbindingen gebruiken onversleuteld HTTP/ws, gebruik het dus alleen op een vertrouwd LAN en stel het nooit bloot aan internet; HTTPS-sites hebben wss nodig en kunnen niet direct verbinden. Eerste download ongeveer 31 MB. Elke weborigin kan verbinden met een geldige JWT."
+
+[nb-no]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo er en sanntids meldingsserver med WebSocket/SSE-klienttilkoblinger, HTTP-publiserings-API og admin-webgrensesnitt i én container på din TerraMaster NAS, pakket fra det offisielle centrifugo/centrifugo Docker Hub-bildet (Apache-2.0). Ingen ekstern database er nødvendig; kanalhistorikk og tilstedeværelse lagres kun i minnet og går tapt ved omstart. Ved første oppstart genereres et tilfeldig adminpassord, API-nøkkel og klient-JWT-nøkkel og lagres i appens datamappe: les disse filene for å logge inn og konfigurere backenden din, som utsteder JWT-er og publiserer meldinger. Tilkoblinger bruker ukryptert HTTP/ws, så bruk den kun på et betrodd LAN og eksponer den aldri for internett; HTTPS-nettsteder trenger wss og kan ikke koble til direkte. Første nedlasting ca. 31 MB. Enhver weborigin kan koble til med en gyldig JWT."
+
+[sv-se]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo är en meddelandeserver i realtid med WebSocket/SSE-klientanslutningar, HTTP-publicerings-API och admin-webbgränssnitt i en enda container på din TerraMaster NAS, paketerad från den officiella centrifugo/centrifugo Docker Hub-avbildningen (Apache-2.0). Ingen extern databas behövs; kanalhistorik och närvaro lagras endast i minnet och försvinner vid omstart. Vid första start genereras ett slumpmässigt adminlösenord, API-nyckel och klient-JWT-nyckel och sparas i appens datamapp: läs dessa filer för att logga in och konfigurera din backend, som utfärdar JWT:er och publicerar meddelanden. Anslutningar använder okrypterad HTTP/ws, så använd den endast på ett betrott LAN och exponera den aldrig mot internet; HTTPS-webbplatser behöver wss och kan inte ansluta direkt. Första nedladdning ca 31 MB. Vilken webborigin som helst kan ansluta med en giltig JWT."
+
+[el-gr]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Το Centrifugo είναι διακομιστής μηνυμάτων πραγματικού χρόνου με συνδέσεις πελατών WebSocket/SSE, HTTP API δημοσίευσης και διαδικτυακή διεπαφή διαχείρισης σε ένα κοντέινερ στο TerraMaster NAS σας, συσκευασμένο από την επίσημη εικόνα centrifugo/centrifugo του Docker Hub (Apache-2.0). Δεν χρειάζεται εξωτερική βάση δεδομένων· το ιστορικό καναλιών και η παρουσία διατηρούνται μόνο στη μνήμη και χάνονται κατά την επανεκκίνηση. Κατά την πρώτη εκκίνηση δημιουργούνται τυχαίος κωδικός διαχειριστή, κλειδί API και κλειδί JWT πελάτη και αποθηκεύονται στον φάκελο δεδομένων της εφαρμογής: διαβάστε αυτά τα αρχεία για να συνδεθείτε και να ρυθμίσετε το backend σας, που εκδίδει JWT και δημοσιεύει μηνύματα. Οι συνδέσεις χρησιμοποιούν μη κρυπτογραφημένο HTTP/ws, γι' αυτό χρησιμοποιήστε το μόνο σε αξιόπιστο LAN και μην το εκθέσετε ποτέ στο διαδίκτυο· οι ιστότοποι HTTPS χρειάζονται wss και δεν μπορούν να συνδεθούν απευθείας. Πρώτη λήψη περίπου 31 MB. Οποιαδήποτε προέλευση ιστού μπορεί να συνδεθεί με έγκυρο JWT."
+
+[ro-ro]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo este un server de mesagerie în timp real cu conexiuni de client WebSocket/SSE, API HTTP de publicare și interfață web de administrare într-un singur container pe NAS-ul dvs. TerraMaster, împachetat din imaginea oficială centrifugo/centrifugo de pe Docker Hub (Apache-2.0). Nu este necesară o bază de date externă; istoricul canalelor și prezența sunt păstrate doar în memorie și se pierd la repornire. La prima pornire se generează o parolă de administrator, o cheie API și o cheie JWT de client aleatorii și se salvează în folderul de date al aplicației: citiți aceste fișiere pentru a vă conecta și a vă configura backendul, care emite JWT-uri și publică mesaje. Conexiunile folosesc HTTP/ws necriptat, așa că folosiți-l doar într-un LAN de încredere și nu-l expuneți niciodată la internet; site-urile HTTPS au nevoie de wss și nu se pot conecta direct. Prima descărcare circa 31 MB. Orice origine web se poate conecta cu un JWT valid."
+
+[th-th]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo คือเซิร์ฟเวอร์ส่งข้อความแบบเรียลไทม์พร้อมการเชื่อมต่อไคลเอนต์ WebSocket/SSE, HTTP API สำหรับเผยแพร่ และอินเทอร์เฟซเว็บผู้ดูแลในคอนเทนเนอร์เดียวบน TerraMaster NAS ของคุณ แพ็กจากอิมเมจทางการ centrifugo/centrifugo บน Docker Hub (Apache-2.0) ไม่ต้องใช้ฐานข้อมูลภายนอก ประวัติช่องและการแสดงตนเก็บไว้ในหน่วยความจำเท่านั้นและจะหายเมื่อรีสตาร์ต เมื่อเริ่มครั้งแรก รหัสผ่านผู้ดูแล คีย์ API และคีย์ JWT ของไคลเอนต์แบบสุ่มจะถูกสร้างและบันทึกในโฟลเดอร์ข้อมูลแอป อ่านไฟล์เหล่านั้นเพื่อเข้าสู่ระบบและตั้งค่าแบ็กเอนด์ของคุณซึ่งออก JWT และเผยแพร่ข้อความ การเชื่อมต่อใช้ HTTP/ws ที่ไม่เข้ารหัส จึงใช้เฉพาะใน LAN ที่เชื่อถือได้และอย่าเปิดสู่อินเทอร์เน็ต เว็บไซต์ HTTPS ต้องใช้ wss และเชื่อมต่อโดยตรงไม่ได้ ดาวน์โหลดครั้งแรกประมาณ 31 MB เว็บออริจินใด ๆ สามารถเชื่อมต่อได้ด้วย JWT ที่ถูกต้อง"
+
+[vi-vn]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo là máy chủ nhắn tin thời gian thực với kết nối máy khách WebSocket/SSE, API HTTP để xuất bản và giao diện web quản trị trong một vùng chứa duy nhất trên NAS TerraMaster của bạn, được đóng gói từ hình ảnh chính thức centrifugo/centrifugo trên Docker Hub (Apache-2.0). Không cần cơ sở dữ liệu bên ngoài; lịch sử kênh và trạng thái hiện diện chỉ được lưu trong bộ nhớ và sẽ mất khi khởi động lại. Trong lần khởi động đầu tiên, mật khẩu quản trị, khóa API và khóa JWT máy khách ngẫu nhiên được tạo và lưu trong thư mục dữ liệu ứng dụng: đọc các tệp đó để đăng nhập và cấu hình backend của bạn, nơi cấp JWT và xuất bản tin nhắn. Kết nối sử dụng HTTP/ws không mã hóa, vì vậy chỉ dùng trên LAN đáng tin cậy và không bao giờ phơi ra internet; các trang HTTPS cần wss và không thể kết nối trực tiếp. Tải xuống lần đầu khoảng 31 MB. Bất kỳ nguồn web nào cũng có thể kết nối bằng JWT hợp lệ."
+
+[id-id]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo adalah server pesan real-time dengan koneksi klien WebSocket/SSE, API HTTP untuk publikasi, dan UI web admin dalam satu kontainer di NAS TerraMaster Anda, dikemas dari image resmi centrifugo/centrifugo di Docker Hub (Apache-2.0). Tidak perlu database eksternal; riwayat saluran dan kehadiran hanya disimpan di memori dan hilang saat dimulai ulang. Pada awal pertama, kata sandi admin, kunci API, dan kunci JWT klien acak dibuat dan disimpan di folder data aplikasi: baca file tersebut untuk masuk dan mengonfigurasi backend Anda, yang menerbitkan JWT dan mempublikasikan pesan. Koneksi menggunakan HTTP/ws tanpa enkripsi, jadi gunakan hanya di LAN tepercaya dan jangan pernah mengeksposnya ke internet; situs HTTPS memerlukan wss dan tidak dapat terhubung langsung. Unduhan pertama sekitar 31 MB. Origin web mana pun dapat terhubung dengan JWT yang valid."
+
+[ar-sa]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo هو خادم مراسلة في الوقت الفعلي مع اتصالات عملاء WebSocket/SSE وواجهة HTTP للنشر وواجهة ويب للإدارة في حاوية واحدة على TerraMaster NAS الخاص بك، مُجمّع من الصورة الرسمية centrifugo/centrifugo على Docker Hub (Apache-2.0). لا حاجة لقاعدة بيانات خارجية؛ يُحفظ سجل القنوات والحضور في الذاكرة فقط ويُفقد عند إعادة التشغيل. عند أول تشغيل تُنشأ كلمة مرور مسؤول ومفتاح API ومفتاح JWT للعميل بشكل عشوائي وتُحفظ في مجلد بيانات التطبيق: اقرأ تلك الملفات لتسجيل الدخول وتكوين الخادم الخلفي الخاص بك الذي يصدر JWT وينشر الرسائل. تستخدم الاتصالات HTTP/ws غير المشفر، لذا استخدمه فقط على شبكة محلية موثوقة ولا تعرضه أبدًا للإنترنت؛ مواقع HTTPS تحتاج wss ولا يمكنها الاتصال مباشرة. أول تنزيل حوالي 31 ميغابايت. يمكن لأي مصدر ويب الاتصال باستخدام JWT صالح."
+
+[he-il]
+name = "Centrifugo"
+auth = "__PUBLISHER__"
+descript = "Centrifugo הוא שרת הודעות בזמן אמת עם חיבורי לקוח WebSocket/SSE, ממשק HTTP לפרסום וממשק ניהול אינטרנטי במיכל אחד ב-TerraMaster NAS שלך, ארוז מהתמונה הרשמית centrifugo/centrifugo ב-Docker Hub (Apache-2.0). אין צורך במסד נתונים חיצוני; היסטוריית הערוצים והנוכחות נשמרות בזיכרון בלבד ואובדות בהפעלה מחדש. בהפעלה הראשונה נוצרים סיסמת מנהל, מפתח API ומפתח JWT ללקוח באופן אקראי ונשמרים בתיקיית נתוני האפליקציה: קרא את הקבצים האלה כדי להתחבר ולהגדיר את ה-backend שלך, שמנפיק JWT ומפרסם הודעות. החיבורים משתמשים ב-HTTP/ws לא מוצפן, לכן השתמש בו רק ברשת מקומית מהימנה ולעולם אל תחשוף אותו לאינטרנט; אתרי HTTPS זקוקים ל-wss ואינם יכולים להתחבר ישירות. הורדה ראשונה כ-31 MB. כל מקור אינטרנט יכול להתחבר עם JWT תקף."

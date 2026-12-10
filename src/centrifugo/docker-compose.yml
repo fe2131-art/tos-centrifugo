@@ -1,0 +1,161 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Official Centrifugo image
+    # (centrifugo/centrifugo on Docker Hub),
+    # version-pinned to the v6.10.5 tag for
+    # amd64 and arm64 (verified from the
+    # registry index), not latest. Centrifugo
+    # is a real-time messaging server:
+    # WebSocket / SSE / HTTP-streaming client
+    # connections, the HTTP publish API and
+    # the admin web UI are all served from
+    # this one HTTP port in a single
+    # container. The default in-memory engine
+    # is used, so no external database or
+    # Redis is needed (verified live); channel
+    # history and presence are kept in memory
+    # only and are lost on restart (see the
+    # .lang, disclosed in all 26 languages).
+    # This is the Apache-2.0 open-source
+    # Centrifugo, not Centrifugo PRO.
+    image: centrifugo/centrifugo:v6.10.5
+    container_name: __APP_ID__
+    restart: unless-stopped
+    volumes:
+      # The TOS data folder holds only the
+      # generated secret files (see below):
+      # admin-password.txt, admin-secret.txt,
+      # http-api-key.txt and
+      # client-token-hmac-secret-key.txt. An
+      # empty folder is safe: first start
+      # generates them (verified live). Keep
+      # the folder private: it holds every
+      # credential of this server.
+      - /Volume1/DockerAppData/__APP_ID__/data:/centrifugo-data
+    # HTTP port only (8000 inside the
+    # container, Centrifugo's own port):
+    # client transports
+    # (/connection/websocket and friends),
+    # the HTTP API (/api) and the admin web
+    # UI are all served from this one port.
+    # The gRPC API stays disabled, so there
+    # is nothing else to publish. Your own
+    # backend is needed to issue client JWTs
+    # and publish messages (see the .lang).
+    ports:
+      - "18215:8000"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      # Admin web UI on, protected by the
+      # generated password/secret below
+      # (admin.insecure stays off).
+      - CENTRIFUGO_ADMIN_ENABLED=true
+      # /health endpoint for the healthcheck
+      # below (disabled by upstream default).
+      - CENTRIFUGO_HEALTH_ENABLED=true
+      # Channels without a namespace prefix:
+      # authenticated clients (valid JWT) may
+      # subscribe, see presence and read a
+      # short in-memory history (100 messages,
+      # 5 minutes) with recovery. Client
+      # publishing and anonymous access stay
+      # off (upstream defaults); publishing is
+      # done by your backend via the HTTP API.
+      - CENTRIFUGO_CHANNEL_WITHOUT_NAMESPACE_ALLOW_SUBSCRIBE_FOR_CLIENT=true
+      - CENTRIFUGO_CHANNEL_WITHOUT_NAMESPACE_PRESENCE=true
+      - CENTRIFUGO_CHANNEL_WITHOUT_NAMESPACE_ALLOW_PRESENCE_FOR_SUBSCRIBER=true
+      - CENTRIFUGO_CHANNEL_WITHOUT_NAMESPACE_JOIN_LEAVE=true
+      - CENTRIFUGO_CHANNEL_WITHOUT_NAMESPACE_HISTORY_SIZE=100
+      - CENTRIFUGO_CHANNEL_WITHOUT_NAMESPACE_HISTORY_TTL=300s
+      - CENTRIFUGO_CHANNEL_WITHOUT_NAMESPACE_ALLOW_HISTORY_FOR_SUBSCRIBER=true
+      - CENTRIFUGO_CHANNEL_WITHOUT_NAMESPACE_ALLOW_RECOVERY=true
+      # Any web origin may attempt to connect
+      # (see the wrapper comment below: the
+      # upstream empty default rejects every
+      # browser Origin, verified live, and the
+      # NAS/backend origin is unknown here; a
+      # valid JWT is still always required).
+      - CENTRIFUGO_CLIENT_ALLOWED_ORIGINS=*
+    # user: "0:0" is DELIBERATE, same shape as
+    # Pyroscope / Loki. The image runs as
+    # uid 1000 by design and has no setup
+    # step that chowns the data folder. A TOS
+    # data folder created root-owned would
+    # therefore make the secret files
+    # unwritable and the container would fail
+    # on first boot. Running as root only
+    # affects file ownership inside the
+    # mounted data folder.
+    user: "0:0"
+    # No credential is packaged. Centrifugo
+    # needs four secrets (admin password,
+    # admin secret, HTTP API key and the
+    # client JWT HMAC key), so this wrapper
+    # generates a random value for each on
+    # first start, saves it in the TOS data
+    # folder (mode 600) and passes it via the
+    # documented CENTRIFUGO_* environment
+    # variables; on later starts it reuses
+    # those files. Read admin-password.txt to
+    # sign in to the admin UI, and give the
+    # API key / HMAC key to your backend (see
+    # the .lang, disclosed in all 26
+    # languages). client.insecure and
+    # admin.insecure stay off, so a valid JWT
+    # is always required to connect.
+    # client.allowed_origins is set to "*"
+    # above: the upstream empty default
+    # rejects every browser Origin (verified
+    # live: "request Origin is not authorized
+    # due to empty allowed_origins"), and the
+    # NAS address and your backend's origin
+    # are not known at packaging time, so any
+    # web origin may attempt to connect. A
+    # valid JWT signed with the generated
+    # HMAC key is still always required, and
+    # no connect proxy is used (the case
+    # upstream warns about for "*"); this is
+    # disclosed in the .lang. Everything
+    # runs over plain HTTP / ws without
+    # encryption -- trusted LAN only, never
+    # expose it to the internet; HTTPS sites
+    # need wss and cannot connect directly
+    # (see the .lang).
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        mkdir -p /centrifugo-data
+        for f in admin-password admin-secret http-api-key client-token-hmac-secret-key; do
+          if [ ! -s /centrifugo-data/$f.txt ]; then
+            head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > /centrifugo-data/$f.txt
+            chmod 600 /centrifugo-data/$f.txt
+          fi
+        done
+        CENTRIFUGO_ADMIN_PASSWORD=$(cat /centrifugo-data/admin-password.txt)
+        CENTRIFUGO_ADMIN_SECRET=$(cat /centrifugo-data/admin-secret.txt)
+        CENTRIFUGO_HTTP_API_KEY=$(cat /centrifugo-data/http-api-key.txt)
+        CENTRIFUGO_CLIENT_TOKEN_HMAC_SECRET_KEY=$(cat /centrifugo-data/client-token-hmac-secret-key.txt)
+        export CENTRIFUGO_ADMIN_PASSWORD CENTRIFUGO_ADMIN_SECRET CENTRIFUGO_HTTP_API_KEY CENTRIFUGO_CLIENT_TOKEN_HMAC_SECRET_KEY
+        exec centrifugo
+    healthcheck:
+      # HTTP probe of the /health endpoint
+      # (enabled above) with wget (present in
+      # the Alpine image). Proxy variables are
+      # unset first so the probe always goes
+      # directly to loopback. Verified live:
+      # exit 0 against the running server,
+      # exit 1 against a wrong port.
+      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; wget -q -O /dev/null http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+x-app-meta:
+  web:
+    port: 18215
+    protocol: http
