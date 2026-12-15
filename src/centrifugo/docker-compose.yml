@@ -23,16 +23,16 @@ services:
     image: centrifugo/centrifugo:v6.10.5
     container_name: __APP_ID__
     restart: unless-stopped
+    # The TOS data folder holds only the
+    # generated secret files (see below):
+    # admin-password.txt, admin-secret.txt,
+    # http-api-key.txt and
+    # client-token-hmac-secret-key.txt. An
+    # empty folder is safe: first start
+    # generates them (verified live). Keep
+    # the folder private: it holds every
+    # credential of this server.
     volumes:
-      # The TOS data folder holds only the
-      # generated secret files (see below):
-      # admin-password.txt, admin-secret.txt,
-      # http-api-key.txt and
-      # client-token-hmac-secret-key.txt. An
-      # empty folder is safe: first start
-      # generates them (verified live). Keep
-      # the folder private: it holds every
-      # credential of this server.
       - /Volume1/DockerAppData/__APP_ID__/data:/centrifugo-data
     # HTTP port only (8000 inside the
     # container, Centrifugo's own port):
@@ -55,6 +55,14 @@ services:
       # /health endpoint for the healthcheck
       # below (disabled by upstream default).
       - CENTRIFUGO_HEALTH_ENABLED=true
+      # Anonymous usage statistics are on by
+      # upstream default (sent to the vendor
+      # once a day from 24-48h after first
+      # start); disable them so no data
+      # leaves the NAS (verified from
+      # internal/configtypes/types.go and
+      # internal/usage/usage.go at v6.10.5).
+      - CENTRIFUGO_USAGE_STATS_DISABLED=true
       # Channels without a namespace prefix:
       # authenticated clients (valid JWT) may
       # subscribe, see presence and read a
@@ -78,17 +86,14 @@ services:
       # NAS/backend origin is unknown here; a
       # valid JWT is still always required).
       - CENTRIFUGO_CLIENT_ALLOWED_ORIGINS=*
-    # user: "0:0" is DELIBERATE, same shape as
-    # Pyroscope / Loki. The image runs as
-    # uid 1000 by design and has no setup
-    # step that chowns the data folder. A TOS
-    # data folder created root-owned would
-    # therefore make the secret files
-    # unwritable and the container would fail
-    # on first boot. Running as root only
-    # affects file ownership inside the
-    # mounted data folder.
-    user: "0:0"
+    # V1 fix 2026-12-14: the image runs as the
+    # centrifugo user (config.User "centrifugo",
+    # verified from the registry config blob) and
+    # has no setup step that chowns the data folder.
+    # The TOS installer chowns the data folder to
+    # this user, so the secret files stay writable
+    # without root.
+    user: "centrifugo"
     # No credential is packaged. Centrifugo
     # needs four secrets (admin password,
     # admin secret, HTTP API key and the
